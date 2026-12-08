@@ -82,6 +82,30 @@
   .reserve { background: linear-gradient(180deg, var(--jungle), #0a1b14); text-align: center; }
   .reserve p { max-width: 520px; margin: 0 auto 24px; opacity: .9; }
 
+
+  /* End-of-year card */
+  .eoy {
+    position: relative; overflow: hidden; margin: 26px 0 0; padding: 30px 26px;
+    border-radius: 22px; text-align: center; color: var(--cream);
+    background:
+      radial-gradient(circle at 12% 20%, rgba(244, 195, 75, .35) 0 3px, transparent 4px),
+      radial-gradient(circle at 85% 30%, rgba(183, 227, 106, .45) 0 3px, transparent 4px),
+      radial-gradient(circle at 70% 82%, rgba(244, 195, 75, .4) 0 2px, transparent 3px),
+      radial-gradient(circle at 22% 78%, rgba(246, 240, 225, .35) 0 2px, transparent 3px),
+      radial-gradient(circle at 50% 12%, rgba(183, 227, 106, .3) 0 2px, transparent 3px),
+      radial-gradient(ellipse at 50% 0%, rgba(47, 125, 79, .55), transparent 70%),
+      var(--jungle-2);
+    box-shadow: inset 0 0 0 2px var(--gold), 0 18px 40px rgba(0, 0, 0, .35);
+  }
+  .eoy__tag { display: inline-block; padding: 5px 14px; border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 700; font-size: .9rem; }
+  .eoy__dates { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.6rem, 9vw, 4.2rem); line-height: 1; margin: 16px 0 4px; color: var(--gold); }
+  .eoy__title { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.4rem, 4.5vw, 2rem); margin: 0 0 18px; }
+  .eoy__deals { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .eoy__deal { flex: 1 1 220px; max-width: 320px; padding: 16px 18px; border-radius: 16px; background: rgba(10, 23, 18, .55); }
+  .eoy__price { display: block; font-size: 2.4rem; font-weight: 800; color: var(--lime); line-height: 1.1; }
+  .eoy__deal small { display: block; opacity: .85; }
+  .eoy__note { margin: 16px 0 0; opacity: .8; font-size: .95rem; }
+
   /* Info */
   .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
   .card { background: var(--jungle-2); border-radius: 16px; padding: 22px 24px; border: 1px solid rgba(183, 227, 106, .12); }
@@ -113,6 +137,17 @@
           <img src="img/margarita-saturday.jpg" width="900" height="1178" alt="Margarita Madness every Saturday: all margaritas €9.50" loading="lazy">
           <figcaption>Margarita Madness: all margaritas €9.50<small>Every Saturday</small></figcaption>
         </figure>
+      </div>
+
+      <div class="eoy" aria-label="End of year happy hour">
+        <span class="eoy__tag">🥂 End of year</span>
+        <p class="eoy__dates">27 – 31 Dec</p>
+        <h2 class="eoy__title">Closing Happy Hour</h2>
+        <div class="eoy__deals">
+          <div class="eoy__deal"><span class="eoy__price">€9</span>All cocktails<small>Every day from 17:00</small></div>
+          <div class="eoy__deal"><span class="eoy__price">€7.50</span>Students<small>All cocktails from 17:00</small></div>
+        </div>
+        <p class="eoy__note">Toast to the end of the year with us in the jungle.</p>
       </div>
     </div>
   </section>
