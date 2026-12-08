@@ -83,28 +83,42 @@
   .reserve p { max-width: 520px; margin: 0 auto 24px; opacity: .9; }
 
 
-  /* End-of-year card */
-  .eoy {
-    position: relative; overflow: hidden; margin: 26px 0 0; padding: 30px 26px;
-    border-radius: 22px; text-align: center; color: var(--cream);
-    background:
-      radial-gradient(circle at 12% 20%, rgba(244, 195, 75, .35) 0 3px, transparent 4px),
-      radial-gradient(circle at 85% 30%, rgba(183, 227, 106, .45) 0 3px, transparent 4px),
-      radial-gradient(circle at 70% 82%, rgba(244, 195, 75, .4) 0 2px, transparent 3px),
-      radial-gradient(circle at 22% 78%, rgba(246, 240, 225, .35) 0 2px, transparent 3px),
-      radial-gradient(circle at 50% 12%, rgba(183, 227, 106, .3) 0 2px, transparent 3px),
-      radial-gradient(ellipse at 50% 0%, rgba(47, 125, 79, .55), transparent 70%),
-      var(--jungle-2);
-    box-shadow: inset 0 0 0 2px var(--gold), 0 18px 40px rgba(0, 0, 0, .35);
+
+
+  /* End-of-year ticket */
+  .tix {
+    position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    margin: 30px 0 0; border-radius: 20px; overflow: hidden;
+    background: var(--cream); color: var(--ink); box-shadow: 0 22px 50px rgba(0, 0, 0, .45);
   }
-  .eoy__tag { display: inline-block; padding: 5px 14px; border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 700; font-size: .9rem; }
-  .eoy__dates { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.6rem, 9vw, 4.2rem); line-height: 1; margin: 16px 0 4px; color: var(--gold); }
-  .eoy__title { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.4rem, 4.5vw, 2rem); margin: 0 0 18px; }
-  .eoy__deals { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-  .eoy__deal { flex: 1 1 220px; max-width: 320px; padding: 16px 18px; border-radius: 16px; background: rgba(10, 23, 18, .55); }
-  .eoy__price { display: block; font-size: 2.4rem; font-weight: 800; color: var(--lime); line-height: 1.1; }
-  .eoy__deal small { display: block; opacity: .85; }
-  .eoy__note { margin: 16px 0 0; opacity: .8; font-size: .95rem; }
+  .tix__date {
+    position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 30px 18px; background: var(--gold); text-align: center;
+  }
+  .tix__date::after {
+    content: ""; position: absolute; top: 12px; bottom: 12px; right: -1px; width: 2px;
+    background: repeating-linear-gradient(var(--ink) 0 8px, transparent 8px 16px); opacity: .35;
+  }
+  .tix__days { font: 900 clamp(3rem, 10vw, 4.6rem)/0.9 Georgia, "Times New Roman", serif; letter-spacing: -1px; }
+  .tix__days span { display: block; font-size: .45em; letter-spacing: 0; margin: 2px 0; }
+  .tix__month { margin-top: 6px; font-weight: 800; font-size: 1.15rem; }
+  .tix__body { padding: 28px 28px 26px; }
+  .tix__kicker { margin: 0; font-weight: 700; color: var(--leaf); font-size: .95rem; }
+  .tix__title { margin: 4px 0 16px; font: 700 clamp(1.7rem, 5vw, 2.4rem)/1.05 Georgia, "Times New Roman", serif; color: var(--jungle); text-wrap: balance; }
+  .tix__row { display: flex; align-items: baseline; gap: 14px; padding: 10px 0; border-top: 1px solid rgba(13, 34, 25, .15); }
+  .tix__row b { flex: none; font: 900 2rem/1 Georgia, "Times New Roman", serif; color: var(--jungle); min-width: 4.2ch; }
+  .tix__row span { font-weight: 600; }
+  .tix__row small { display: block; font-weight: 400; opacity: .7; }
+  .tix__notch { position: absolute; width: 28px; height: 28px; border-radius: 50%; background: var(--jungle); left: calc(39% - 14px); }
+  .tix__notch--t { top: -14px; } .tix__notch--b { bottom: -14px; }
+  @media (max-width: 600px) {
+    .tix { grid-template-columns: 1fr; }
+    .tix__date { flex-direction: row; gap: 12px; padding: 20px; }
+    .tix__date::after { display: none; }
+    .tix__days span { display: inline; margin: 0 6px; }
+    .tix__month { margin: 0; }
+    .tix__notch { display: none; }
+  }
 
   /* Info */
   .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
@@ -138,17 +152,20 @@
           <figcaption>Margarita Madness: all margaritas €9.50<small>Every Saturday</small></figcaption>
         </figure>
       </div>
-
-      <div class="eoy" aria-label="End of year happy hour">
-        <span class="eoy__tag">🥂 End of year</span>
-        <p class="eoy__dates">27 – 31 Dec</p>
-        <h2 class="eoy__title">Closing Happy Hour</h2>
-        <div class="eoy__deals">
-          <div class="eoy__deal"><span class="eoy__price">€9</span>All cocktails<small>Every day from 17:00</small></div>
-          <div class="eoy__deal"><span class="eoy__price">€7.50</span>Students<small>All cocktails from 17:00</small></div>
+      <div class="tix" aria-label="End of year closing happy hour, 27 to 31 December">
+        <i class="tix__notch tix__notch--t"></i><i class="tix__notch tix__notch--b"></i>
+        <div class="tix__date">
+          <div class="tix__days">27<span>to</span>31</div>
+          <div class="tix__month">December</div>
         </div>
-        <p class="eoy__note">Toast to the end of the year with us in the jungle.</p>
+        <div class="tix__body">
+          <p class="tix__kicker">Last week of the year</p>
+          <h2 class="tix__title">Closing Happy Hour</h2>
+          <div class="tix__row"><b>€9</b><span>All cocktails<small>Every day from 17:00</small></span></div>
+          <div class="tix__row"><b>€7.50</b><span>Students<small>All cocktails from 17:00</small></span></div>
+        </div>
       </div>
+
     </div>
   </section>
 
