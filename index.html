@@ -85,39 +85,41 @@
 
 
 
-  /* End-of-year ticket */
-  .tix {
-    position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
-    margin: 30px 0 0; border-radius: 20px; overflow: hidden;
-    background: var(--cream); color: var(--ink); box-shadow: 0 22px 50px rgba(0, 0, 0, .45);
+
+
+  /* End-of-year neon sign */
+  .neon {
+    position: relative; overflow: hidden; margin: 30px 0 0; padding: 44px 24px 40px; text-align: center;
+    border-radius: 24px; background: radial-gradient(ellipse at 50% 40%, #1b3a2b 0%, #07120d 75%);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, .5);
   }
-  .tix__date {
-    position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center;
-    padding: 30px 18px; background: var(--gold); text-align: center;
+  .neon__leaf { position: absolute; width: 190px; fill: #1f5a3a; opacity: .9; pointer-events: none; }
+  .neon__leaf--a { left: -50px; top: -40px; transform: rotate(-20deg); }
+  .neon__leaf--b { right: -55px; top: -30px; transform: rotate(200deg) scaleX(-1); fill: #276b45; }
+  .neon__leaf--c { left: -40px; bottom: -70px; transform: rotate(40deg); fill: #174a30; }
+  .neon__leaf--d { right: -45px; bottom: -60px; transform: rotate(150deg); }
+  .neon > *:not(svg) { position: relative; }
+  .neon__dates {
+    display: inline-block; padding: 6px 18px; border: 2px solid #ff5fa2; border-radius: 999px;
+    color: #ffd6e8; font-weight: 800; letter-spacing: .5px;
+    box-shadow: 0 0 8px #ff5fa2, inset 0 0 8px #ff5fa2; text-shadow: 0 0 6px #ff5fa2;
   }
-  .tix__date::after {
-    content: ""; position: absolute; top: 12px; bottom: 12px; right: -1px; width: 2px;
-    background: repeating-linear-gradient(var(--ink) 0 8px, transparent 8px 16px); opacity: .35;
+  .neon__title {
+    margin: 18px 0 6px; font: 900 clamp(2.4rem, 8.5vw, 4.4rem)/1 Georgia, "Times New Roman", serif;
+    color: #fff7d6; text-wrap: balance;
+    text-shadow: 0 0 4px #fff, 0 0 12px var(--gold), 0 0 28px var(--gold), 0 0 52px #ff9a3c;
   }
-  .tix__days { font: 900 clamp(3rem, 10vw, 4.6rem)/0.9 Georgia, "Times New Roman", serif; letter-spacing: -1px; }
-  .tix__days span { display: block; font-size: .45em; letter-spacing: 0; margin: 2px 0; }
-  .tix__month { margin-top: 6px; font-weight: 800; font-size: 1.15rem; }
-  .tix__body { padding: 28px 28px 26px; }
-  .tix__kicker { margin: 0; font-weight: 700; color: var(--leaf); font-size: .95rem; }
-  .tix__title { margin: 4px 0 16px; font: 700 clamp(1.7rem, 5vw, 2.4rem)/1.05 Georgia, "Times New Roman", serif; color: var(--jungle); text-wrap: balance; }
-  .tix__row { display: flex; align-items: baseline; gap: 14px; padding: 10px 0; border-top: 1px solid rgba(13, 34, 25, .15); }
-  .tix__row b { flex: none; font: 900 2rem/1 Georgia, "Times New Roman", serif; color: var(--jungle); min-width: 4.2ch; }
-  .tix__row span { font-weight: 600; }
-  .tix__row small { display: block; font-weight: 400; opacity: .7; }
-  .tix__notch { position: absolute; width: 28px; height: 28px; border-radius: 50%; background: var(--jungle); left: calc(39% - 14px); }
-  .tix__notch--t { top: -14px; } .tix__notch--b { bottom: -14px; }
-  @media (max-width: 600px) {
-    .tix { grid-template-columns: 1fr; }
-    .tix__date { flex-direction: row; gap: 12px; padding: 20px; }
-    .tix__date::after { display: none; }
-    .tix__days span { display: inline; margin: 0 6px; }
-    .tix__month { margin: 0; }
-    .tix__notch { display: none; }
+  .neon__sub { margin: 0 0 26px; color: var(--lime); font-weight: 700; text-shadow: 0 0 10px rgba(183, 227, 106, .7); }
+  .neon__prices { display: flex; justify-content: center; gap: clamp(18px, 6vw, 60px); flex-wrap: wrap; }
+  .neon__price { min-width: 150px; }
+  .neon__price b {
+    display: block; font: 900 clamp(3rem, 11vw, 4.8rem)/1 Georgia, "Times New Roman", serif;
+    color: #e9fff1; text-shadow: 0 0 4px #fff, 0 0 14px #3dffa0, 0 0 34px #19c46e;
+  }
+  .neon__price span { display: block; margin-top: 6px; color: var(--cream); font-weight: 600; }
+  @media (prefers-reduced-motion: no-preference) {
+    .neon__title { animation: flicker 6s infinite; }
+    @keyframes flicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .55; } 94% { opacity: 1; } 96% { opacity: .7; } 97% { opacity: 1; } }
   }
 
   /* Info */
@@ -152,45 +154,18 @@
           <figcaption>Margarita Madness: all margaritas €9.50<small>Every Saturday</small></figcaption>
         </figure>
       </div>
-      <div class="tix" aria-label="End of year closing happy hour, 27 to 31 December">
-        <i class="tix__notch tix__notch--t"></i><i class="tix__notch tix__notch--b"></i>
-        <div class="tix__date">
-          <div class="tix__days">27<span>to</span>31</div>
-          <div class="tix__month">December</div>
+      <div class="neon" aria-label="End of year closing happy hour, 27 to 31 December">
+        <svg class="neon__leaf neon__leaf--a" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C20 20 8 50 20 90c6-14 14-26 30-38-10 16-14 30-14 46 30-10 52-40 46-76C76 10 64 4 50 2z"/></svg>
+        <svg class="neon__leaf neon__leaf--b" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C20 20 8 50 20 90c6-14 14-26 30-38-10 16-14 30-14 46 30-10 52-40 46-76C76 10 64 4 50 2z"/></svg>
+        <svg class="neon__leaf neon__leaf--c" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C20 20 8 50 20 90c6-14 14-26 30-38-10 16-14 30-14 46 30-10 52-40 46-76C76 10 64 4 50 2z"/></svg>
+        <svg class="neon__leaf neon__leaf--d" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C20 20 8 50 20 90c6-14 14-26 30-38-10 16-14 30-14 46 30-10 52-40 46-76C76 10 64 4 50 2z"/></svg>
+        <span class="neon__dates">27 – 31 December</span>
+        <h2 class="neon__title">Closing Happy Hour</h2>
+        <p class="neon__sub">Every day from 17:00</p>
+        <div class="neon__prices">
+          <div class="neon__price"><b>€9</b><span>All cocktails</span></div>
+          <div class="neon__price"><b>€7.50</b><span>Students</span></div>
         </div>
-        <div class="tix__body">
-          <p class="tix__kicker">Last week of the year</p>
-          <h2 class="tix__title">Closing Happy Hour</h2>
-          <div class="tix__row"><b>€9</b><span>All cocktails<small>Every day from 17:00</small></span></div>
-          <div class="tix__row"><b>€7.50</b><span>Students<small>All cocktails from 17:00</small></span></div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-
-  <section id="info">
-    <div class="wrap info">
-      <div class="card">
-        <h3>Opening hours</h3>
-        <table>
-          <tr><td>Monday</td><td>13:00 – 21:00</td></tr>
-          <tr><td>Tuesday</td><td>Closed</td></tr>
-          <tr><td>Wed – Thu</td><td>15:00 – 01:00</td></tr>
-          <tr><td>Fri – Sat</td><td>12:00 – 02:00</td></tr>
-          <tr><td>Sunday</td><td>13:00 – 22:00</td></tr>
-        </table>
-      </div>
-      <div class="card">
-        <h3>Find us</h3>
-        <p>Spuistraat 261<br>1012 VR Amsterdam</p>
-        <p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bora+Bora+Spuistraat+261+Amsterdam" target="_blank" rel="noopener">Open in Google Maps</a></p>
-      </div>
-      <div class="card">
-        <h3>Contact</h3>
-        <p><a href="mailto:boraboraamsterdam@gmail.com">boraboraamsterdam@gmail.com</a><br><a href="https://www.instagram.com/borabora.vakantiebar/" target="_blank" rel="noopener">@borabora.vakantiebar</a></p>
       </div>
     </div>
   </section>
