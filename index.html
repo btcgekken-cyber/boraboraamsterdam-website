@@ -65,18 +65,11 @@
 
   /* Specials */
   section { padding: 64px 20px; }
-  #specials { padding-top: 28px; }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; }
+  .photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .wrap { max-width: 1040px; margin: 0 auto; }
   h2 { font-size: clamp(1.9rem, 5vw, 2.6rem); margin: 0 0 8px; text-align: center; }
   .sub { text-align: center; opacity: .8; margin: 0 0 32px; }
-  .specials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
-  .special {
-    margin: 0; border-radius: 18px; overflow: hidden; background: var(--jungle-2);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
-  }
-  .special img { display: block; width: 100%; height: auto; }
-  .special figcaption { padding: 14px 18px; font-weight: 600; }
-  .special figcaption small { display: block; font-weight: 400; opacity: .75; }
 
   /* Reserve */
   .reserve { background: linear-gradient(180deg, var(--jungle), #0a1b14); text-align: center; }
@@ -87,34 +80,6 @@
 
 
 
-  /* End-of-year neon sign */
-  .neon {
-    position: relative; overflow: hidden; margin: 30px 0 0; padding: 44px 24px 40px; text-align: center;
-    border-radius: 24px; background: radial-gradient(ellipse at 50% 40%, #1b3a2b 0%, #07120d 75%);
-    box-shadow: 0 22px 50px rgba(0, 0, 0, .5);
-  }
-  .neon__dates {
-    display: inline-block; padding: 6px 18px; border: 2px solid #ff5fa2; border-radius: 999px;
-    color: #ffd6e8; font-weight: 800; letter-spacing: .5px;
-    box-shadow: 0 0 8px #ff5fa2, inset 0 0 8px #ff5fa2; text-shadow: 0 0 6px #ff5fa2;
-  }
-  .neon__title {
-    margin: 18px 0 6px; font: 900 clamp(2.4rem, 8.5vw, 4.4rem)/1 Georgia, "Times New Roman", serif;
-    color: #fff7d6; text-wrap: balance;
-    text-shadow: 0 0 4px #fff, 0 0 12px var(--gold), 0 0 28px var(--gold), 0 0 52px #ff9a3c;
-  }
-  .neon__sub { margin: 0 0 26px; color: var(--lime); font-weight: 700; text-shadow: 0 0 10px rgba(183, 227, 106, .7); }
-  .neon__prices { display: flex; justify-content: center; gap: clamp(18px, 6vw, 60px); flex-wrap: wrap; }
-  .neon__price { min-width: 150px; }
-  .neon__price b {
-    display: block; font: 900 clamp(3rem, 11vw, 4.8rem)/1 Georgia, "Times New Roman", serif;
-    color: #e9fff1; text-shadow: 0 0 4px #fff, 0 0 14px #3dffa0, 0 0 34px #19c46e;
-  }
-  .neon__price span { display: block; margin-top: 6px; color: var(--cream); font-weight: 600; }
-  @media (prefers-reduced-motion: no-preference) {
-    .neon__title { animation: flicker 6s infinite; }
-    @keyframes flicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .55; } 94% { opacity: 1; } 96% { opacity: .7; } 97% { opacity: 1; } }
-  }
 
   /* Info */
   .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
@@ -136,28 +101,9 @@
 </header>
 
 <main id="top">
-  <section id="specials">
-    <div class="wrap">
-      <div class="specials">
-        <figure class="special">
-          <img src="img/cocktails-wed-thu.jpg" width="900" height="1199" alt="All cocktails €9 every Wednesday and Thursday at Bora Bora" loading="lazy">
-          <figcaption>All cocktails €9<small>Every Wednesday &amp; Thursday</small></figcaption>
-        </figure>
-        <figure class="special">
-          <img src="img/margarita-saturday.jpg" width="900" height="1178" alt="Margarita Madness every Saturday: all margaritas €9.50" loading="lazy">
-          <figcaption>Margarita Madness: all margaritas €9.50<small>Every Saturday</small></figcaption>
-        </figure>
-      </div>
-      <div class="neon" aria-label="End of year closing happy hour, 27 to 31 December">
-        <span class="neon__dates">27 – 31 December</span>
-        <h2 class="neon__title">Closing Happy Hour</h2>
-        <p class="neon__sub">Every day from 17:00</p>
-        <div class="neon__prices">
-          <div class="neon__price"><b>€9</b><span>All cocktails</span></div>
-          <div class="neon__price"><b>€7.50</b><span>Students</span></div>
-        </div>
-      </div>
-    </div>
+  <section id="specials" class="photos">
+    <img src="img/cocktails-wed-thu.jpg" width="900" height="1199" alt="All cocktails €9 every Wednesday and Thursday at Bora Bora">
+    <img src="img/margarita-saturday.jpg" width="900" height="1178" alt="Margarita Madness every Saturday: all margaritas €9.50">
   </section>
 </main>
 
