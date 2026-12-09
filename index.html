@@ -82,11 +82,27 @@
 
 
   /* Info */
-  .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
-  .card { background: var(--jungle-2); border-radius: 16px; padding: 22px 24px; border: 1px solid rgba(183, 227, 106, .12); }
-  .card h3 { margin: 0 0 10px; color: var(--gold); font-size: 1.15rem; }
-  .card p, .card table { margin: 0; }
-  .card td { padding: 2px 14px 2px 0; vertical-align: top; }
+  .visit { padding: 56px 20px 64px; }
+  .visit h2 { text-align: center; margin: 0 0 28px; font: 700 clamp(1.9rem, 5vw, 2.6rem)/1.1 Georgia, "Times New Roman", serif; color: var(--gold); }
+  .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .card { display: flex; flex-direction: column; background: var(--jungle-2); border-radius: 18px; padding: 24px; border: 1px solid rgba(244, 195, 75, .25); }
+  .card__head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .card__icon { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); }
+  .card__icon svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0; font-size: 1.3rem; color: var(--cream); }
+  .card p { margin: 0 0 6px; font-size: 1.05rem; }
+  .card .big { font-size: 1.15rem; font-weight: 600; }
+  .card .btn { margin-top: auto; align-self: flex-start; }
+  .card .spacer { flex: 1; min-height: 14px; }
+  .ig { display: flex; align-items: center; gap: 12px; margin: 6px 0 4px; padding: 10px 14px; border-radius: 14px; background: rgba(246, 240, 225, .07); color: var(--cream); text-decoration: none; font-weight: 600; }
+  .ig:hover { background: rgba(246, 240, 225, .13); }
+  .ig svg { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linejoin: round; }
+  .ig small { display: block; font-weight: 400; opacity: .8; }
+  .hours { width: 100%; border-collapse: collapse; font-size: 1.02rem; }
+  .hours td { padding: 7px 0; border-bottom: 1px solid rgba(246, 240, 225, .1); }
+  .hours td:last-child { text-align: right; white-space: nowrap; }
+  .hours tr.today td { color: var(--gold); font-weight: 700; }
+  .hours tr.closed td:last-child { opacity: .6; }
 
   footer { text-align: center; padding: 34px 20px 44px; opacity: .7; font-size: .9rem; }
   footer a { color: var(--cream); }
@@ -105,26 +121,37 @@
     <img src="img/cocktails-wed-thu.jpg" width="900" height="1199" alt="All cocktails €9 every Wednesday and Thursday at Bora Bora">
     <img src="img/margarita-saturday.jpg" width="900" height="1178" alt="Margarita Madness every Saturday: all margaritas €9.50">
   </section>
-  <section id="info">
-    <div class="wrap info">
-      <div class="card">
-        <h3>Opening hours</h3>
-        <table>
-          <tr><td>Monday</td><td>13:00 – 21:00</td></tr>
-          <tr><td>Tuesday</td><td>Closed</td></tr>
-          <tr><td>Wed – Thu</td><td>15:00 – 01:00</td></tr>
-          <tr><td>Fri – Sat</td><td>12:00 – 02:00</td></tr>
-          <tr><td>Sunday</td><td>13:00 – 22:00</td></tr>
-        </table>
-      </div>
-      <div class="card">
-        <h3>Find us</h3>
-        <p>Spuistraat 261<br>1012 VR Amsterdam</p>
-        <p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bora+Bora+Spuistraat+261+Amsterdam" target="_blank" rel="noopener">Open in Google Maps</a></p>
-      </div>
-      <div class="card">
-        <h3>Contact</h3>
-        <p><a href="mailto:boraboraamsterdam@gmail.com">boraboraamsterdam@gmail.com</a><br><a href="https://www.instagram.com/borabora.vakantiebar/" target="_blank" rel="noopener">@borabora.vakantiebar</a></p>
+  <section id="info" class="visit">
+    <div class="wrap">
+      <h2>Visit us</h2>
+      <div class="info">
+        <div class="card">
+          <div class="card__head"><span class="card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Opening hours</h3></div>
+          <table class="hours">
+            <tr data-d="1"><td>Monday</td><td>13:00 – 21:00</td></tr>
+            <tr data-d="2" class="closed"><td>Tuesday</td><td>Closed</td></tr>
+            <tr data-d="3"><td>Wednesday</td><td>15:00 – 01:00</td></tr>
+            <tr data-d="4"><td>Thursday</td><td>15:00 – 01:00</td></tr>
+            <tr data-d="5"><td>Friday</td><td>12:00 – 02:00</td></tr>
+            <tr data-d="6"><td>Saturday</td><td>12:00 – 02:00</td></tr>
+            <tr data-d="0"><td>Sunday</td><td>13:00 – 22:00</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card__head"><span class="card__icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Address</h3></div>
+          <p class="big">Spuistraat 261</p>
+          <p>1012 VR Amsterdam</p>
+          <div class="spacer"></div>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bora+Bora+Spuistraat+261+Amsterdam" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div class="card">
+          <div class="card__head"><span class="card__icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><h3>Contact</h3></div>
+          <p>Questions, groups or events? Send us an e-mail:</p>
+          <p class="big"><a href="mailto:boraboraamsterdam@gmail.com">boraboraamsterdam@gmail.com</a></p>
+          <a class="ig" href="https://www.instagram.com/borabora.vakantiebar/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2l1.5-2h4L15.5 6h2A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Follow us on Instagram<small>@borabora.vakantiebar</small></span></a>
+          <div class="spacer"></div>
+          <a class="btn" href="#tebi-reservations" data-reserve>Reserve a table</a>
+        </div>
       </div>
     </div>
   </section>
@@ -134,6 +161,7 @@
   © Bora Bora Amsterdam · <a href="https://www.instagram.com/borabora.vakantiebar/" target="_blank" rel="noopener">Instagram</a> · Drink responsibly. 18+
 </footer>
 
+<script>{const r=document.querySelector('.hours tr[data-d="'+new Date().getDay()+'"]');if(r)r.classList.add('today');}</script>
 <!-- Tebi reservations widget -->
 <script src="https://live.tebi.co/ecom/widget-manager.js" data-widget-token="806659_ae45d929031d669c1a99ed2a4d4e280da98deb596bb2176333f89ffac52f21f0" id="tebi" data-no-minify="1"></script>
 </body>
